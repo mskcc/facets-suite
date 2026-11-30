@@ -337,7 +337,7 @@ calculate_hrdloh = function(segs,
     segs_loh = segs_loh[which(segs_loh$lcn == 0 & segs_loh$mcn != 0), ]
     segs_loh = segs_loh[which(segs_loh$length > 15e6), ] # check if segment is long enough
     if (length(chr_del) > 0) {
-        segs_loh = segs_loh[-which(segs_loh$chrom %in% chr_del), ] # remove if whole chromosome lost
+        segs_loh = segs_loh[!(segs_loh$chrom %in% chr_del), ] # remove if whole chromosome lost
     }
     
     # Return values
